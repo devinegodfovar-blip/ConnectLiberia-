@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#c8102e">
+<title>Liberia Connect</title>
+<style>
+:root{--red:#c8102e;--blue:#002868;--ink:#172033;--muted:#667085;--line:#e7eaf0;--bg:#f4f6fa}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(110deg,var(--red) 0 48%,#fff 48% 52%,var(--blue) 52%);padding:5px 16px}
+.top{max-width:1080px;margin:auto;background:#fff;border-radius:14px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:850;font-size:20px;color:var(--blue)}.brand span{color:var(--red)}
+nav{display:flex;gap:14px;flex-wrap:wrap}nav a{color:#344054;text-decoration:none;font-size:14px;font-weight:650}
+main{max-width:1080px;margin:22px auto;padding:0 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px}
+.panel,.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.side{padding:18px;height:max-content}.flag{font-size:34px}.side h2{margin:8px 0 4px}.muted{color:var(--muted);font-size:13px}
+.menu{margin-top:18px;display:grid;gap:7px}.menu a{padding:10px;border-radius:10px;text-decoration:none;color:#344054;font-weight:650}.menu a:first-child{background:#fff0f2;color:var(--red)}
+.cover{height:130px;background:linear-gradient(120deg,var(--red),#fff 50%,var(--blue));position:relative}
+.profile{padding:0 18px 18px}.avatar{width:78px;height:78px;border-radius:50%;border:4px solid white;background:#e9edf5;display:grid;place-items:center;font-size:30px;margin-top:-39px;position:relative}
+.profile h2{margin:8px 0 2px}.hero{padding:22px;background:linear-gradient(120deg,#fff1f3,#eef3ff);margin-bottom:16px}.hero h1{font-size:clamp(25px,5vw,38px);margin:0 0 8px}.hero p{color:#475467;max-width:600px;line-height:1.5}
+.btn{border:0;border-radius:11px;background:var(--red);color:#fff;padding:11px 15px;font-weight:750;cursor:pointer}.btn.blue{background:var(--blue)}.btn.light{background:#f1f3f8;color:#344054}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.composer{padding:16px;margin-bottom:16px}.composer h3{margin:0 0 12px}.composer textarea{width:100%;min-height:82px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;resize:vertical}
+.row{display:flex;align-items:center;gap:10px}.row.between{justify-content:space-between}.post{padding:16px;margin-bottom:14px}.posthead{display:flex;align-items:center;gap:10px;margin-bottom:12px}.mini{width:40px;height:40px;border-radius:50%;background:#edf1f8;display:grid;place-items:center}.post p{line-height:1.5}.post img{width:100%;max-height:340px;object-fit:cover;border-radius:12px;margin-top:8px}.posttools{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;color:#667085;font-size:14px}
+.reactions{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.react{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 10px;font-size:13px;cursor:pointer}
+.react.active{border-color:var(--red);background:#fff0f2;color:var(--red);font-weight:800}
+.post-action{border:0;background:transparent;color:#475467;font-weight:700;padding:6px 3px;cursor:pointer}
+.post-action.danger{color:#c8102e}
+.account-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.account-tools button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:700;color:#344054}
+.account-tools button.active{background:#eef3ff;border-color:#9bb5ef;color:var(--blue)}
+.account-panel{display:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:14px}
+.account-panel.show{display:block}
+.deleted-item{padding:12px 0;border-top:1px solid var(--line)}
+.admin-note{background:#fff8e7;border:1px solid #f2dfad;border-radius:10px;padding:10px;margin-bottom:12px;font-size:13px;color:#684f13}
+.photo-edit{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.photo-edit label{font-size:13px;color:#475467;font-weight:650}
+.post-photo{width:100%;max-height:340px;object-fit:cover;border-radius:12px;margin-top:8px}
+
+input[type=file]{max-width:100%;font-size:13px;margin:10px 0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.feature{padding:15px;background:#fff;border:1px solid var(--line);border-radius:14px}.feature b{display:block;margin-bottom:5px}
+footer{text-align:center;color:#667085;padding:25px;font-size:13px}
+@media(max-width:720px){main{grid-template-columns:1fr}.side{display:none}.features{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}nav{gap:10px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">🇱🇷 Liberia <span>Connect</span></div><nav><a href="#feed">Home</a><a href="#features">Features</a><a href="#profile">My profile</a></nav></div></header>
+<main>
+<aside class="panel side" id="profile"><div class="flag">🇱🇷</div><h2>Liberia Connect</h2><div class="muted">Your community. Your connection.</div><div class="menu"><a href="#feed">⌂ Home feed</a><a href="#profile">◉ Profile</a><a href="#features">☎ Calls & messages</a><a href="#feed">＋ Create post</a></div></aside>
+<section>
+<div class="card hero"><h1>Stay connected, Liberia.</h1><p>Share moments, meet your community, and keep in touch with friends and family. This is an early interactive preview of Liberia Connect.</p><div class="actions"><button class="btn" onclick="document.querySelector('#postText').focus()">Create a post</button><button class="btn blue" onclick="alert('Internet calling will be added in a future version.')">Explore calling</button></div></div>
+<div class="features" id="features"><div class="feature"><b>☎ Internet calls</b><span class="muted">A place for future app-to-app voice and video calling.</span></div><div class="feature"><b>💬 Messaging</b><span class="muted">Chat features are planned for a later build.</span></div><div class="feature"><b>🛡️ Safer profiles</b><span class="muted">Profile details and identity checks can be added securely.</span></div></div>
+<div class="account-tools">
+<button class="active" onclick="showPanel('feedPanel',this)">📰 Feed</button>
+<button onclick="showPanel('deletedPanel',this)">🗂️ Recently deleted</button>
+<button onclick="showPanel('adminPanel',this)">👁️ Admin preview</button>
+</div>
+<div id="deletedPanel" class="account-panel">
+<h3>Recently deleted</h3>
+<p class="muted">Posts you delete are moved here automatically instead of disappearing immediately. You can restore them or permanently delete them.</p>
+<div id="deletedPosts"><p class="muted">No deleted posts yet.</p></div>
+</div>
+<div id="adminPanel" class="account-panel">
+<h3>Admin post preview</h3>
+<div class="admin-note">Demo preview only. In the real service, only authorized administrators should access this area through a secure admin account.</div>
+<p class="muted">Published posts visible in the community feed:</p>
+<div id="adminPosts"><p class="muted">No posts to preview yet.</p></div>
+</div>
+<div id="feedPanel" class="account-panel show">
+<h3>Community feed</h3>
+<p class="muted">Create and manage your posts below.</p>
+</div>
+<div class="card composer" id="feed"><h3>Share something with your community</h3><textarea id="postText" placeholder="What would you like to share?"></textarea><div class="row between"><input id="photoInput" type="file" accept="image/*"><button class="btn" onclick="publishPost()">Post</button></div><div class="muted">Preview only: posts stay in this browser session and are not uploaded to a server.</div></div>
+<div id="posts"><article class="card post"><div class="posthead"><div class="mini">🇱🇷</div><div><b>Welcome to Liberia Connect</b><div class="muted">Community preview</div></div></div><p>Welcome! This is a first look at a space for Liberians to connect and share updates.</p><div class="reactions" aria-label="Reactions">
+<button class="react" onclick="reactTo(this,'Like')">👍 Like <span>0</span></button>
+<button class="react" onclick="reactTo(this,'Love')">❤️ Love <span>0</span></button>
+<button class="react" onclick="reactTo(this,'Haha')">😂 Haha <span>0</span></button>
+<button class="react" onclick="reactTo(this,'Wow')">😮 Wow <span>0</span></button>
+<button class="react" onclick="reactTo(this,'Sad')">😢 Sad <span>0</span></button>
+<button class="react" onclick="reactTo(this,'Angry')">😡 Angry <span>0</span></button>
+<button class="react" onclick="reactTo(this,'Support')">🤗 Support <span>0</span></button>
+<button class="react" onclick="reactTo(this,'Excellent')">🤩 Excellent <span>0</span></button>
+</div><div class="posttools"><button class="post-action" onclick="editPost(this)">✏️ Edit post</button><button class="post-action" onclick="editPhoto(this)">🖼️ Edit photo</button><button class="post-action danger" onclick="deletePost(this)">🗑️ Move to deleted</button><span>◯ Comment (coming soon)</span><span>↗ Share (coming soon)</span></div></article></div>
+</section>
+</main>
+<footer>🇱🇷 Liberia Connect · Early prototype · Not yet connected to accounts, servers, or real calling</footer>
+<script>
+let chosenReactions = new WeakMap();
+let deletedPostData = [];
+function showPanel(id,button){
+ document.querySelectorAll('.account-panel').forEach(p=>p.classList.remove('show'));
+ const panel=document.getElementById(id); if(panel) panel.classList.add('show');
+ document.querySelectorAll('.account-tools button').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+}
+function addPostControls(article) {
+ if(!article.querySelector('.reactions')){
+  const reactions=document.createElement('div'); reactions.className='reactions';
+  const choices=[['Like','👍'],['Love','❤️'],['Haha','😂'],['Wow','😮'],['Sad','😢'],['Angry','😡'],['Support','🤗'],['Excellent','🤩']];
+  choices.forEach(([name,emoji])=>{const b=document.createElement('button');b.className='react';b.innerHTML=emoji+' '+name+' <span>0</span>';b.onclick=()=>reactTo(b,name);reactions.appendChild(b);});
+  article.appendChild(reactions);
+ }
+ if(!article.querySelector('.posttools')){
+  const tools=document.createElement('div');tools.className='posttools';
+  tools.innerHTML='<button class="post-action" onclick="editPost(this)">✏️ Edit post</button><button class="post-action" onclick="editPhoto(this)">🖼️ Edit photo</button><button class="post-action danger" onclick="deletePost(this)">🗑️ Move to deleted</button><span>◯ Comment (coming soon)</span>';
+  article.appendChild(tools);
+ }
+}
+function reactTo(button,name){
+ const article=button.closest('.post');const prior=chosenReactions.get(article);
+ if(prior===name){button.classList.remove('active');button.querySelector('span').textContent='0';chosenReactions.delete(article);return;}
+ article.querySelectorAll('.react').forEach(b=>{b.classList.remove('active');b.querySelector('span').textContent='0';});
+ button.classList.add('active');button.querySelector('span').textContent='1';chosenReactions.set(article,name);
+}
+function editPost(button){
+ const article=button.closest('.post');const p=article.querySelector('p');
+ if(!p){alert('This post has no text to edit.');return;}
+ const updated=prompt('Edit your post text:',p.textContent);
+ if(updated!==null){p.textContent=updated.trim();}
+}
+function editPhoto(button){
+ const article=button.closest('.post');
+ let img=article.querySelector('img');
+ const picker=document.createElement('input');picker.type='file';picker.accept='image/*';
+ picker.onchange=()=>{if(!picker.files||!picker.files[0])return;const file=picker.files[0];if(!img){img=document.createElement('img');img.className='post-photo';img.alt='Post photo';article.insertBefore(img,article.querySelector('.reactions'));}else{img.classList.add('post-photo');}img.src=URL.createObjectURL(file);};
+ picker.click();
+}
+function deletePost(button){
+ const article=button.closest('.post');
+ if(!confirm('Move this post to Recently deleted? You can restore it later.'))return;
+ article.dataset.deletedAt=new Date().toLocaleString();
+ const clone=article.cloneNode(true);
+ clone.querySelectorAll('button').forEach(b=>b.remove());
+ deletedPostData.push({node:clone, original:article});
+ article.remove();
+ renderDeleted();
+}
+function renderDeleted(){
+ const area=document.getElementById('deletedPosts');if(!area)return;area.innerHTML='';
+ if(!deletedPostData.length){area.innerHTML='<p class="muted">No deleted posts yet.</p>';return;}
+ deletedPostData.forEach((item,index)=>{
+  const wrap=document.createElement('div');wrap.className='deleted-item';
+  const info=document.createElement('div');info.textContent='Deleted from your feed · '+item.original.dataset.deletedAt;
+  info.className='muted';wrap.appendChild(info);
+  const preview=item.node.querySelector('p');if(preview){const p=document.createElement('p');p.textContent=preview.textContent;wrap.appendChild(p);}
+  const restore=document.createElement('button');restore.className='btn blue';restore.textContent='Restore';restore.onclick=()=>{document.getElementById('posts').prepend(item.original);deletedPostData.splice(index,1);renderDeleted();renderAdmin();};wrap.appendChild(restore);
+  const forever=document.createElement('button');forever.className='post-action danger';forever.textContent='Permanently delete';forever.onclick=()=>{if(confirm('Permanently delete this post? This cannot be undone.')){deletedPostData.splice(index,1);renderDeleted();}};wrap.appendChild(forever);
+  area.appendChild(wrap);
+ });
+}
+function renderAdmin(){
+ const area=document.getElementById('adminPosts');if(!area)return;area.innerHTML='';
+ const posts=document.querySelectorAll('#posts .post');
+ if(!posts.length){area.innerHTML='<p class="muted">No published posts to preview yet.</p>';return;}
+ posts.forEach(post=>{const card=document.createElement('div');card.className='deleted-item';const p=post.querySelector('p');card.textContent=p?p.textContent:'Photo post';area.appendChild(card);});
+}
+function publishPost(){
+ const text=document.getElementById('postText').value.trim();const file=document.getElementById('photoInput').files[0];
+ if(!text&&!file){alert('Write something or choose a photo first.');return;}
+ const article=document.createElement('article');article.className='card post';
+ const head=document.createElement('div');head.className='posthead';head.innerHTML='<div class="mini">🙂</div><div><b>Your post</b><div class="muted">Just now · Preview</div></div>';article.appendChild(head);
+ if(text){const p=document.createElement('p');p.textContent=text;article.appendChild(p);}
+ if(file){const img=document.createElement('img');img.className='post-photo';img.alt='Your selected post photo';img.src=URL.createObjectURL(file);article.appendChild(img);}
+ addPostControls(article);document.getElementById('posts').prepend(article);
+ document.getElementById('postText').value='';document.getElementById('photoInput').value='';renderAdmin();
+}
+document.querySelectorAll('#posts .post').forEach(addPostControls);
+renderAdmin();
+</script>
+</body></html>
